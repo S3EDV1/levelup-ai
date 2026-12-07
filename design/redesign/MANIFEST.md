@@ -40,6 +40,25 @@ Nothing to read except the one thing that matters right now.
 | `radar.png` | LevelUp AI — Radar Live Guidance (Compass Target) |
 | `voice.png` | LevelUp AI — Voice Mode (Compass Target) |
 
+## Voice states — `voice-states/`
+
+The five voice states in the recommended coach-strip system, one Stitch screen each, same export
+size as above. `board.png` is all five side by side (2110x952) with the state names under each.
+
+| file | state | Stitch screen |
+| --- | --- | --- |
+| `board.png` | all five | — |
+| `idle.png` | Idle | LevelUp AI — Voice Mode (Coach Strip Idle) |
+| `listening.png` | Listening | LevelUp AI — Voice Mode (Coach Strip) |
+| `thinking.png` | Thinking | LevelUp AI — Voice Mode (Coach Strip Thinking) |
+| `speaking.png` | Speaking | LevelUp AI — Voice Mode (Coach Strip Speaking) |
+| `error.png` | Error | LevelUp AI — Voice Mode (Coach Strip Error) |
+
+Only the strip's contents change between states: idle has the mic and the hold-to-talk hint and no
+green, thinking shows the question echo, the three dots, the progress line and a cancel action,
+speaking shows the spoken answer with a grey waveform and stop/replay, error shows the mic-off glyph
+with a retry button and a type-instead action.
+
 ## Defects visible in these captures
 
 These are in the generated screens themselves, not in the export:
