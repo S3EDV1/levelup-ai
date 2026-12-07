@@ -9,6 +9,8 @@ Exports of the three redesign directions generated in Stitch project
 - One folder per direction, one file per mode: `chat.png`, `radar.png`, `voice.png`.
 - All screens are Arabic RTL, dark theme, flat placeholder game surface (no game art), so the
   layout is judged on its own structure.
+- `IMPLEMENTATION-MAP-AND-TEST-PLAN.md` in this folder is the direction-agnostic half of the brief's
+  pre-code deliverables (items 7 and 8). Its direction-specific half waits on the pick.
 
 ## Directions
 
@@ -100,6 +102,9 @@ These are in the generated screens themselves, not in the export:
   between the header and the first message.
 - `modes/floating-window.png`: the top bar has almost no inset, so the wordmark and close control sit
   on the frame edge.
+- `voice-states/`: the strip's internal spacing is not identical across the five states (thinking
+  and speaking carry more empty space than idle), and the placeholder game label sits at a
+  different height on each screen. A real implementation fixes both in one component.
 - `supporting/settings.png`: the group blocks run past the frame's right edge, so every row's fill
   and divider are clipped.
 - `supporting/session-log.png`: a large empty band opens under the fourth entry before the bottom
@@ -107,6 +112,7 @@ These are in the generated screens themselves, not in the export:
 
 ## Not in this folder
 
-- The implementation map and test plan are separate deliverables and are not written yet.
+- The direction-specific half of the implementation map and test plan (placement, geometry, text
+  truncation priority, type ramp per direction) is not written: it needs the pick of A, B or C.
 - Nothing here has been registered as the app's design system; the token changes are still a
   proposal awaiting approval.
