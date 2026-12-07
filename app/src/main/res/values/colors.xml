@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Graphite carbon. Mirrors ui/theme/Color.kt; the Compose theme is the source. -->
+    <color name="graphite_base">#101014</color>
+    <color name="graphite_container_low">#17191B</color>
+    <color name="graphite_surface">#1B1D1F</color>
+    <color name="graphite_container_high">#222528</color>
+    <color name="graphite_outline_variant">#34393E</color>
+    <color name="live_green">#2ECC71</color>
+    <color name="launcher_background">#17191B</color>
+</resources>

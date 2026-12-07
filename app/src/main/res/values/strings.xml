@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LevelUp AI</string>
+    <string name="brand_wordmark">LEVELUP AI</string>
+
+    <!-- Actions -->
+    <string name="action_close">إغلاق</string>
+    <string name="action_send">إرسال</string>
+    <string name="action_voice">الصوت</string>
+    <string name="action_minimize">تصغير</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_done">تمام</string>
+
+    <!-- Modes -->
+    <string name="mode_assistant">المساعد</string>
+    <string name="mode_radar">الرادار</string>
+    <string name="mode_floating">النافذة العائمة</string>
+    <string name="mode_side_panel">اللوحة الجانبية</string>
+    <string name="mode_bottom_sheet">الورقة السفلية</string>
+
+    <!-- Shared -->
+    <string name="guidance_caption">إرشاد فقط — أنت من تتحكم</string>
+    <string name="composer_placeholder">اسأل عن الشاشة</string>
+    <string name="live_read">قراءة حية</string>
+    <string name="user_question">إيه اللي جاي؟</string>
+
+    <!-- 1. Chat -->
+    <string name="chat_status_live">متصل · بيتابع الشاشة</string>
+    <string name="chat_greeting">أنا شايف الشاشة. اسألني أي حاجة عن اللعبة.</string>
+    <string name="chat_chip_quick">إجابة سريعة</string>
+    <string name="chat_chip_steps">خطوة بخطوة</string>
+    <string name="chat_chip_explain">اشرحلي</string>
+    <string name="chat_steps_label">٣ خطوات</string>
+    <string name="chat_steps_title">مسار مقترح</string>
+    <string name="chat_step_1">افتح الخريطة من الزاوية</string>
+    <string name="chat_step_2">روح على العلامة الزرقا</string>
+    <string name="chat_step_3">استنى العدو يعدي</string>
+
+    <!-- 2. Read state -->
+    <string name="read_state_title">الشاشة بتتقرأ دلوقتي</string>
+    <string name="read_state_last">آخر قراءة من ثانيتين</string>
+    <string name="read_state_permission">إذن قراءة الشاشة</string>
+    <string name="read_state_permission_on">شغال</string>
+    <string name="read_state_open_settings">فتح إعدادات النظام</string>
+    <string name="read_state_hide_notifications">إخفاء الإشعارات والرسايل</string>
+    <string name="read_state_on_device">معالجة على الجهاز من غير تخزين</string>
+    <string name="read_state_hint_dot">نقطة تنبيه وقت القراءة</string>
+    <string name="read_state_footer">٤١ لقطة في الجلسة · مفيش حاجة بتتحفظ على الجهاز</string>
+    <string name="read_state_pause">إيقاف مؤقت</string>
+    <string name="read_state_clear">مسح الجلسة</string>
+
+    <!-- 3. Radar -->
+    <string name="radar_title">مسار التجاوز مفتوح</string>
+    <string name="radar_body">الزم المسار الداخلي، وخفف قبل المنعطف</string>
+    <string name="radar_stop">إيقاف الرادار</string>
+    <string name="radar_pin">تثبيت العلامة</string>
+    <string name="radar_zone">المنطقة</string>
+    <string name="radar_pickup">نقطة الالتقاط</string>
+
+    <!-- 4. Floating window -->
+    <string name="floating_message">العدو جاي من اليمين. استنى لحد ما يعدي، وبعدين اجري.</string>
+    <string name="chip_explain_again">إعادة الشرح</string>
+    <string name="chip_why">ليه؟</string>
+
+    <!-- 5. Side panel -->
+    <string name="card_summary">ملخص</string>
+    <string name="card_summary_body">قبل المنعطف، في حاجتين تاخد بالك منهم.</string>
+    <string name="card_answer">الإجابة</string>
+    <string name="card_answer_body">العدو بيتحرك ناحية اليمين. استنى لحظة قبل ما تتقدم.</string>
+    <string name="card_step">الخطوة الحالية</string>
+    <string name="card_step_body">خد المسار الداخلي، واضغط فرامل خفيفة قبل المنعطف.</string>
+    <string name="card_warning">تحذير</string>
+    <string name="card_warning_body">العربية اللي قدامك بيتبطأ فجأة عند العلامة الجاية.</string>
+
+    <!-- 6. Bottom sheet -->
+    <string name="sheet_step_body">خد المنعطف الداخلي، واضغط فرامل خفيفة قبل المنعطف.</string>
+    <string name="sheet_live_line">العربية اللي جاية بتلف شمال.</string>
+
+    <!-- 7. Session log -->
+    <string name="log_title">سجل الجلسة</string>
+    <string name="log_subtitle">٩ أحداث في الجلسة دي</string>
+    <string name="log_1">قراءة الشاشة — الطريق قاضي قدامك، حافظ على سرعتك</string>
+    <string name="log_2">سؤال — إيه اللي جاي؟</string>
+    <string name="log_3">إرشاد — خد المنعطف الداخلي واضغط فرامل خفيفة قبل المنعطف.</string>
+    <string name="log_4">قراءة الشاشة — عربية بتقرب من اليمين، خليك في مسارك.</string>
+    <string name="log_5">قراءة الشاشة — علامة التباطؤ على بعد قريب جدًا للفرامل.</string>
+    <string name="log_6">سؤال — أقدر أتخطاه دلوقتي؟</string>
+    <string name="log_7">إرشاد — استنى بعد المنعطف وافتح من الشمال.</string>
+    <string name="log_8">قراءة الشاشة — المسار الشمال فاضي، تقدر تتسارع دلوقتي.</string>
+    <string name="log_9">قراءة حية — العربية اللي جاية بتلف شمال.</string>
+
+    <!-- 8. Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_app">التطبيق</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_value">العربية</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_value">غامق</string>
+    <string name="settings_font_size">حجم الخط</string>
+    <string name="settings_font_small">صغير</string>
+    <string name="settings_font_medium">متوسط</string>
+    <string name="settings_font_large">كبير</string>
+    <string name="settings_section_sound">الصوت</string>
+    <string name="settings_sound">الصوت</string>
+    <string name="settings_reply_voice">صوت الرد</string>
+    <string name="settings_reply_voice_value">هادي</string>
+    <string name="settings_guide_voice">صوت الإرشاد</string>
+    <string name="settings_haptics">اهتزاز</string>
+    <string name="settings_section_markers">إشعارات العلامات</string>
+    <string name="settings_show_markers">عرض العلامات</string>
+    <string name="settings_explain_detail">تفصيل الشرح</string>
+    <string name="settings_detail_brief">قصير</string>
+    <string name="settings_detail_full">مفصل</string>
+    <string name="settings_marker_duration">مدة بقاء العلامة</string>
+    <string name="settings_marker_duration_value">٢ ثانية</string>
+    <string name="settings_section_permissions">الصلاحيات</string>
+    <string name="settings_screen_access">مشاهدة الشاشة</string>
+    <string name="settings_overlay_access">الظهور فوق التطبيقات</string>
+    <string name="settings_state_on">مشغل</string>
+    <string name="settings_section_about">عن التطبيق</string>
+    <string name="settings_version">الإصدار</string>
+    <string name="settings_version_value">1.0</string>
+    <string name="settings_clear_chats">مسح المحادثات</string>
+    <string name="settings_clear_title">مسح المحادثات؟</string>
+    <string name="settings_clear_body">سيتم حذف سجل المحادثات من هذا الجهاز ولا يمكن التراجع عن ذلك.</string>
+    <string name="settings_clear_confirm">مسح</string>
+
+    <!-- 9. Markers -->
+    <string name="markers_title">شكل العلامات</string>
+    <string name="markers_card_title">تفصيل الشرح</string>
+    <string name="markers_label">فرملة قبل المنعطف</string>
+
+    <!-- 10. Permissions -->
+    <string name="permissions_step">الخطوة ١ من ٤</string>
+    <string name="permissions_title">محتاج إذنين بس</string>
+    <string name="permissions_body">عشان أساعدك وأنا شايف اللعبة، محتاج أشوف الشاشة وأظهر فوق التطبيقات. مش بشوف حاجة غير لما تشغّلني.</string>
+    <string name="permissions_screen_title">مشاهدة الشاشة</string>
+    <string name="permissions_screen_body">عشان أقدر أقرأ اللعبة وأقولك اللي جاي.</string>
+    <string name="permissions_overlay_title">الظهور فوق التطبيقات</string>
+    <string name="permissions_overlay_body">عشان الكلام يظهر فوق اللعبة وإنت بتلعب.</string>
+    <string name="permissions_allow">السماح</string>
+    <string name="permissions_start">يلا نبدأ</string>
+    <string name="permissions_later">مش دلوقتي</string>
+</resources>

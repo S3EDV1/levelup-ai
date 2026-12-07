@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The window theme only paints the surface before Compose takes over.
+      No action bar, transparent system bars: the app draws edge to edge and
+      the dark scrim over the game art is drawn in Compose.
+    -->
+    <style name="Theme.LevelUpAI" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/graphite_base</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
