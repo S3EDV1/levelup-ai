@@ -6,6 +6,43 @@
 > **Working branch:** `implementation` (do not work directly on `main`).
 > **Platform:** native Android, Kotlin + Jetpack Compose. Stitch is the design tool, not the runtime UI framework.
 
+## 0. Critical reset: the current UI is not acceptable
+
+**This is a corrective redesign, not a routine polish pass.** The user has explicitly reported that the current UI has become badly broken and is not meeting the intended quality. Treat that feedback as a serious release-blocking design problem. Do not defend the current result, minimize the complaint, or assume the previous design direction is worth preserving.
+
+Your job is to find out exactly what is wrong, show evidence, and produce a visibly stronger replacement.
+
+### Non-negotiable instructions
+
+1. **Do not patch around a fundamentally weak design.** If hierarchy, layout, spacing, typography, screen composition, or interaction flow is wrong, redesign the affected screen from the structure up.
+2. **Do not mistake activity for progress.** Changing colors, adding shadows, rounding cards, swapping icons, or rearranging a few buttons is not a redesign if the underlying screen still looks confusing, generic, crowded, or unusable.
+3. **Do not blindly preserve the current screenshots or DESIGN.md.** They are evidence and starting references, not proof of quality. Keep only what survives critical review.
+4. **Inspect the actual app, not just the design brief.** Run the app or inspect the available runtime screenshots. Compare every important screen against the intended gameplay context. If you cannot run it, say exactly what you inspected and what remains unverified.
+5. **Show the failures plainly.** For each major screen, document the specific visual/UX defects, why they matter during gameplay, and the proposed correction. Use annotated or side-by-side screenshots where possible.
+6. **Use Google Stitch as the main design exploration tool.** Actually use the available official Stitch skills and connected MCP. Do not claim Stitch was used unless real project/screens and generated outputs can be shown.
+7. **Explore genuinely different solutions.** Do not submit three near-identical variations. Change the composition and interaction hierarchy where needed, then compare them against the same usability criteria.
+8. **Do not start Compose implementation before review approval.** First deliver the audit, Stitch alternatives, recommendation, and implementation map. Wait for the user's explicit approval of the chosen direction.
+9. **Do not hide behind limitations.** If Stitch is unavailable, report the exact blocker and stop claiming design work was completed. You may still complete the repository audit and explain what setup is needed.
+10. **Be accountable and precise.** Never say "fixed", "redesigned", "polished", or "tested" without a verifiable artifact or test result.
+
+### Definition of an acceptable redesign
+
+The redesign is acceptable only when:
+- the core screens look clearly and materially better than the current implementation, not merely different;
+- the visual hierarchy is obvious within a quick glance;
+- controls and text remain readable while a game is visible;
+- Arabic RTL and English LTR both work intentionally, including mixed-language content;
+- Chat, Radar, Voice, and the three overlay modes feel like one product;
+- every shown control has a defined behavior and every unavailable capability is labeled honestly;
+- screenshots demonstrate the result at realistic phone dimensions, not only enlarged presentation mockups.
+
+If any of these conditions is not met, mark the work **NOT READY** and explain what remains. Do not lower the bar just to finish quickly.
+
+**Required opening statement in your audit:**  
+"The current UI has been reported as unacceptable. I will not defend it or apply cosmetic patches. I will inspect the actual implementation, identify the root causes, and present a materially different, evidence-backed redesign for approval before changing production Compose code."
+
+---
+
 ## 1. What success means
 
 Deliver a UI that looks and feels like a polished, credible game companion rather than a collection of disconnected mock screens. It must be:
