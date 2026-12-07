@@ -71,6 +71,15 @@ container, not of design language. `board.png` shows all three side by side (126
 | `side-panel.png` | Side panel | LevelUp AI — Side Panel (Coach Strip) |
 | `bottom-sheet.png` | Bottom sheet | LevelUp AI — Bottom Sheet (Coach Strip) |
 
+## Supporting screens — `supporting/`
+
+| file | screen | Stitch screen |
+| --- | --- | --- |
+| `board.png` | all three | — |
+| `session-log.png` | Session log | LevelUp AI — Session Log (Coach Strip) |
+| `settings.png` | Settings | LevelUp AI — Settings (Coach Strip) |
+| `markers.png` | Markers preview | LevelUp AI — Markers Preview (Coach Strip) |
+
 ## Defects visible in these captures
 
 These are in the generated screens themselves, not in the export:
@@ -91,9 +100,13 @@ These are in the generated screens themselves, not in the export:
   between the header and the first message.
 - `modes/floating-window.png`: the top bar has almost no inset, so the wordmark and close control sit
   on the frame edge.
+- `supporting/settings.png`: the group blocks run past the frame's right edge, so every row's fill
+  and divider are clipped.
+- `supporting/session-log.png`: a large empty band opens under the fourth entry before the bottom
+  actions.
 
 ## Not in this folder
 
-- Supporting screens (session log, settings, markers) are not redesigned in this system yet.
+- The implementation map and test plan are separate deliverables and are not written yet.
 - Nothing here has been registered as the app's design system; the token changes are still a
   proposal awaiting approval.
