@@ -59,6 +59,18 @@ green, thinking shows the question echo, the three dots, the progress line and a
 speaking shows the spoken answer with a grey waveform and stop/replay, error shows the mic-off glyph
 with a retry button and a type-instead action.
 
+## Mode family — `modes/`
+
+The three display modes rebuilt in the same coach-strip system, so a mode change is a change of
+container, not of design language. `board.png` shows all three side by side (1266x952).
+
+| file | mode | Stitch screen |
+| --- | --- | --- |
+| `board.png` | all three | — |
+| `floating-window.png` | Floating window | LevelUp AI — Floating Window (Coach Strip) |
+| `side-panel.png` | Side panel | LevelUp AI — Side Panel (Coach Strip) |
+| `bottom-sheet.png` | Bottom sheet | LevelUp AI — Bottom Sheet (Coach Strip) |
+
 ## Defects visible in these captures
 
 These are in the generated screens themselves, not in the export:
@@ -73,10 +85,15 @@ These are in the generated screens themselves, not in the export:
 - `a-coach-strip/chat.png`: the previous turn's suggestion text is rendered at very low contrast.
 - `c-single-target/voice.png`: a large empty band (about 200 px) opens between the instruction and
   the compass, and the placeholder game label sits near the top instead of centred in the game area.
+- `modes/side-panel.png`: the composer overlaps the third card and the panel's bottom edge runs past
+  the frame, so the conversation has no room to grow.
+- `modes/bottom-sheet.png`: the sheet's bottom edge is cut by the frame and a large empty band opens
+  between the header and the first message.
+- `modes/floating-window.png`: the top bar has almost no inset, so the wordmark and close control sit
+  on the frame edge.
 
 ## Not in this folder
 
-- Mode family (floating window, side panel, bottom sheet) and supporting screens
-  (session log, settings, markers) are not redesigned in these directions yet.
+- Supporting screens (session log, settings, markers) are not redesigned in this system yet.
 - Nothing here has been registered as the app's design system; the token changes are still a
   proposal awaiting approval.
