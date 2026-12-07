@@ -1,6 +1,7 @@
 package ai.levelup.app.ui.screens.settings
 
 import ai.levelup.app.R
+import ai.levelup.app.data.LiveCredentialStore
 import ai.levelup.app.ui.components.DangerButton
 import ai.levelup.app.ui.components.Hairline
 import ai.levelup.app.ui.components.LevelUpCard
@@ -10,10 +11,15 @@ import ai.levelup.app.ui.components.SegmentedRow
 import ai.levelup.app.ui.components.SettingRow
 import ai.levelup.app.ui.components.StatusRow
 import ai.levelup.app.ui.components.SwitchRow
+import ai.levelup.app.ui.theme.LiveGreen
 import ai.levelup.app.ui.components.TonalButton
 import ai.levelup.app.ui.theme.GraphiteBase
+import ai.levelup.app.ui.theme.GraphiteCard
+import ai.levelup.app.ui.theme.GraphiteOutlineVariant
 import ai.levelup.app.ui.theme.OnGraphite
 import ai.levelup.app.ui.theme.OnGraphiteMuted
+import ai.levelup.app.ui.theme.OnGraphiteFaint
+import ai.levelup.app.ui.theme.Radii
 import ai.levelup.app.ui.theme.Spacing
 import ai.levelup.app.ui.theme.WarningLabel
 import androidx.compose.foundation.background
@@ -21,6 +27,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +36,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,14 +45,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 
 /** Screen 8: settings. */
 @Composable
 fun SettingsScreen(
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    credential: LiveCredentialStore = LiveCredentialStore.InMemory
 ) {
     var sound by remember { mutableStateOf(true) }
     var guideSound by remember { mutableStateOf(true) }
@@ -52,6 +64,8 @@ fun SettingsScreen(
     var fontSize by remember { mutableStateOf(1) }
     var detail by remember { mutableStateOf(1) }
     var confirmVisible by remember { mutableStateOf(true) }
+    var apiKey by remember { mutableStateOf(credential.read()) }
+    var keySaved by remember { mutableStateOf(credential.read().isNotEmpty()) }
 
     Column(
         modifier = modifier
@@ -98,6 +112,75 @@ fun SettingsScreen(
                         selected = fontSize,
                         onSelect = { fontSize = it }
                     )
+                }
+            }
+
+            SectionLabel(stringResource(R.string.settings_section_ai))
+            LevelUpCard {
+                Column(Modifier.padding(Spacing.l)) {
+                    Text(
+                        text = stringResource(R.string.settings_api_key),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = OnGraphite,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(Spacing.xxs))
+                    Text(
+                        text = stringResource(R.string.settings_api_key_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = OnGraphiteMuted,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(Spacing.m))
+                    OutlinedTextField(
+                        value = apiKey,
+                        onValueChange = { apiKey = it; keySaved = false },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        textStyle = MaterialTheme.typography.bodyMedium,
+                        placeholder = {
+                            Text(
+                                text = stringResource(R.string.settings_api_key_hint),
+                                color = OnGraphiteFaint
+                            )
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = LiveGreen,
+                            unfocusedBorderColor = GraphiteOutlineVariant,
+                            focusedContainerColor = GraphiteCard,
+                            unfocusedContainerColor = GraphiteCard,
+                            cursorColor = LiveGreen,
+                            focusedTextColor = OnGraphite,
+                            unfocusedTextColor = OnGraphite
+                        ),
+                        shape = RoundedCornerShape(Radii.control),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(Modifier.height(Spacing.s))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = if (keySaved) {
+                                stringResource(R.string.settings_api_key_saved)
+                            } else {
+                                stringResource(R.string.settings_api_key_missing)
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (keySaved) LiveGreen else OnGraphiteMuted
+                        )
+                        Spacer(Modifier.weight(1f))
+                        TonalButton(
+                            text = stringResource(R.string.settings_api_key_save),
+                            onClick = {
+                                credential.save(apiKey)
+                                keySaved = credential.read().isNotEmpty()
+                            }
+                        )
+                    }
                 }
             }
 

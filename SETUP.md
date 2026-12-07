@@ -12,7 +12,8 @@ for them. The standing rule on every screen is "إرشاد فقط — أنت م�
 only, you stay in control).
 
 It is Kotlin with Jetpack Compose, Arabic first and right to left. Ten screens are
-designed and built:
+designed, and all ten are built. An eleventh, voice mode, hangs off the composer.
+There are eleven routes in total.
 
 | # | Screen | Source |
 | --- | --- | --- |
@@ -23,9 +24,10 @@ designed and built:
 | 5 | Side panel | `ui/screens/modes/SidePanelScreen.kt` |
 | 6 | Bottom sheet | `ui/screens/modes/BottomSheetScreen.kt` |
 | 7 | Session log | `ui/screens/sessionlog/SessionLogScreen.kt` |
-| 8 | Settings | `ui/screens/settings/SettingsScreen.kt` |
+| 8 | Settings, with the Gemini key row | `ui/screens/settings/SettingsScreen.kt` |
 | 9 | Markers preview | `ui/screens/markers/MarkersScreen.kt` |
 | 10 | First-run permissions | `ui/screens/permissions/PermissionsScreen.kt` |
+| 11 | Voice mode | `ui/screens/voice/VoiceModeScreen.kt` |
 
 The design system, and the rules it encodes, are in `DESIGN.md`. The ten design
 renders are in `design/` and ten screenshots captured from the running app are in
@@ -36,15 +38,19 @@ layout: the constraints in it are deliberate and are enforced by tests.
 
 The UI stage is done and it renders. What exists:
 
-- all ten screens, in Arabic RTL, drawn over a stand-in game frame
-- one navigation graph covering the ten screens and the mode menu
+- eleven screens, in Arabic RTL, drawn over a stand-in game frame
+- one navigation graph: eight screens on the main path, three hanging off it
+  (markers, read state, voice)
+- the settings screen's Gemini key row, and the credential layer behind it
+  (`data/LiveCredential.kt`, `data/LiveCredentialStore.kt`)
 - a design-token layer (colour, type, spacing) and tests that hold it
 - Paparazzi screenshot tests that render every screen to a PNG without a device
+- an end-to-end instrumentation test that walks the installed app from first launch
+  to settings
 
 What does not exist yet: no screen capture, no overlay service, no model call, no
-persistence. Buttons and toggles move between screens and flip local state; the
-conversation, the session log and the settings values are designed copy from
-`res/values/strings.xml`. Nothing talks to Gemini yet.
+chat or log persistence. The conversation, the session log and the settings values
+are designed copy from `res/values/strings.xml`, wired to local state.
 
 ## Toolchain
 
@@ -59,6 +65,7 @@ build on, not a place to chase the newest number.
 | Kotlin | 2.0.21, with the Compose compiler plugin |
 | Compose BOM | 2024.12.01 |
 | Paparazzi | 1.3.5 |
+| security-crypto | 1.1.0-alpha06 (EncryptedSharedPreferences) |
 | compileSdk / targetSdk / minSdk | 35 / 34 / 26 |
 
 AGP stays on 8.6.1 because Paparazzi 1.3.5, which does the rendering without a
@@ -70,19 +77,25 @@ The wrapper is committed, so no separate Gradle install is needed. You do need a
 JDK 17 and an Android SDK with platform 35.
 
 ```
-./gradlew :app:assembleDebug          # debug APK
-./gradlew :app:testDebugUnitTest      # unit, navigation and theme-token tests
-./gradlew :app:recordPaparazziDebug   # render every screen to app/src/test/snapshots/images/
-./gradlew :app:verifyPaparazziDebug   # fail if a render differs from the committed PNG
+./gradlew :app:assembleDebug           # debug APK
+./gradlew :app:testDebugUnitTest       # unit, navigation and theme-token tests
+./gradlew :app:recordPaparazziDebug    # render every screen to app/src/test/snapshots/images/
+./gradlew :app:verifyPaparazziDebug    # fail if a render differs from the committed PNG
+./gradlew :app:connectedDebugAndroidTest   # the end-to-end walk, on a device or emulator
 ```
 
 The debug APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
 
 `recordPaparazziDebug` is how a UI change is checked here. It renders each screen at
-Pixel 6 size and writes one PNG per screen; those PNGs are committed, so a change in
-layout shows up as a changed image in the diff. After an intended visual change, run
-record and look at the images. After a change that should not move anything, run
-verify.
+Pixel 6 size and writes one PNG per screen to `app/src/test/snapshots/images/`; those
+PNGs are committed, so a change in layout shows up as a changed image in the diff.
+After an intended visual change, run record and look at the images. After a change
+that should not move anything, run verify.
+
+`connectedDebugAndroidTest` needs a running emulator or device and the app installed.
+It drives the app through the flow and writes one PNG per step to the app's external
+files dir; pull them with
+`adb pull /sdcard/Android/data/ai.levelup.app/files/e2e`.
 
 The Android SDK location comes from `sdk.dir` in `local.properties` (Android Studio
 writes it) or from the `ANDROID_HOME` environment variable. `local.properties` is
@@ -110,8 +123,10 @@ build.gradle.kts               plugin versions, all apply false
 app/build.gradle.kts           android config and dependencies
 app/src/main/java/ai/levelup/app/
   MainActivity.kt              hosts the theme and the nav host
-  navigation/Routes.kt         the ten routes, in flow order
+  navigation/Routes.kt         the eleven routes; eight on the main path
   navigation/LevelUpApp.kt     nav host and the mode menu
+  data/LiveCredential.kt       the Gemini key and model constant
+  data/LiveCredentialStore.kt  the seam the settings screen writes through
   ui/theme/                    Color.kt, Type.kt, Dimens.kt, Theme.kt
   ui/components/               header and mode chip, buttons, cards, composer,
                                capture backdrop, live status, chips, sheet handle
@@ -124,36 +139,55 @@ app/src/test/java/ai/levelup/app/
   NavigationTest.kt            the route table
   ThemeTokensTest.kt           design-token rules
 app/src/test/snapshots/images/ the committed renders
+app/src/androidTest/java/ai/levelup/app/
+  LevelUpFlowE2ETest.kt        the on-device walk, first launch to settings
 design/                        the ten design renders, plus design/README.md
 screens/                       the ten screens captured from the running app
 DESIGN.md                      the design system and its rules
+SETUP.md                       this file
 ```
 
 ## The Gemini credential
 
-No key is needed to build, test or render this repository, and none is present in
-it. The app has to build and run with no key at all; without one it behaves as it
-does today.
+The app reads its Live API credential from one place: `data/LiveCredential.kt`. No
+key is needed to build, test or render, and none is in this repository. The app has
+to build and run with no key at all; without one it behaves as it does today.
 
-The key belongs to the person using the app, and they enter it in the app itself:
-settings, the "مفتاح Gemini" card (screen 8). They paste it once, press "حفظ", and
-the card reads "مفيش مفتاح لسه" until a key is stored. It is kept on the device in
-encrypted storage (`EncryptedSharedPreferences`, via
-`androidx.security:security-crypto`); it is not sent anywhere except the model
-endpoint it is for.
+The route: the person using the app opens settings, where a "مفتاح Gemini" card
+(screen 8) holds a masked field, a "حفظ" button and a status line that reads
+"مفيش مفتاح لسه" until a key is stored. They paste the key once. `LiveCredential`
+stores it in `EncryptedSharedPreferences` (`levelup_secrets`, key `gemini_api_key`),
+backed by the Android keystore, with AES256_SIV for keys and AES256_GCM for values.
+`LiveCredential.read` is how a session gets it, `has` says whether one is there, and
+`clear` removes it. The key is never compiled in, never in this repo, and never
+logged.
 
-It must never be committed, never be written to `local.properties`, and never be
-baked into `BuildConfig` or a resource from a file in this tree. This repository is
-public. If `SettingsScreen.kt` has no key row when you read it, the design is ahead
-of the code: `screens/08-settings.png` shows the row as it is meant to look, and
-`DESIGN.md` carries the system it is drawn from.
+The settings screen does not talk to `LiveCredential` directly: it takes a
+`LiveCredentialStore` (default `LiveCredentialStore.InMemory`) so the screen can be
+rendered and tested without the keystore. Wiring the persistent implementation in
+means passing a `LiveCredential`-backed store from `LevelUpApp`/`MainActivity`
+instead of the default. Until that is done, a key typed on the settings screen lives
+in memory only and is gone after a restart.
+
+This is not a production setup. A key held on a device is a key held on a device, and
+this build exists to get a working session. The production route is Firebase AI Logic
+with App Check, or server-minted ephemeral tokens; either one replaces that class and
+nothing else.
 
 Rules to keep:
 
 - no key, token or account secret in the tree, in any file, including test data
 - no `BuildConfig` field that a committed file could fill with a secret
-- the app must build and run with no key at all; without one, the screens behave as
-  they do today
+- no `local.properties` in the tree; it is machine-local and git-ignored
+- the app must build and run with no key at all
+
+## The model
+
+One constant, `LiveCredential.MODEL`, currently `gemini-3.5-flash-lite`. The Lite
+models carry the free tier a chat app can live on: 500 requests a day at 15 a minute.
+Flash on the free tier is 5 a minute and 20 a day, which one conversation eats. The
+daily cap belongs to the Google Cloud project, not to the key, so a second key from
+the same project shares the same 500. It resets at midnight Pacific.
 
 ## What is not done yet
 
@@ -166,15 +200,16 @@ In the order the design expects them:
    bottom sheet) are screens inside the app. They are meant to be a foreground
    service drawing over another app, with the "display over other apps" permission
    and a persistent notification.
-3. **The Gemini Live session.** The model connection behind the chat, plus the log
-   that screen 7 reads. Nothing calls a model today.
+3. **The Gemini Live session.** The credential layer and the model constant are in
+   place; nothing opens a session yet, and the log screen 7 reads is designed copy.
+   The persistent credential store is not wired into settings yet (see above).
 4. **Real permissions.** Screen 10 shows the first-run permission copy; it does not
    request anything. Screen 8 shows the permission rows as on; they are static.
-5. **Persistence.** Settings and chat history are `remember` state and reset on
-   restart. The clear-chats confirm deletes nothing.
+5. **Persistence.** Chat history, the session log and the settings toggles are
+   `remember` state and reset on restart. The clear-chats confirm deletes nothing.
 6. **Localisation.** Arabic only. `res/values/` is the Arabic default; other
-   languages become `res/values-xx` folders. Text in code is avoided for this
-   reason: strings live in `strings.xml`.
+   languages become `res/values-xx` folders. User-visible text lives in
+   `strings.xml`, never in Kotlin.
 7. **Release.** No signing config, no CI, no shrinker rules beyond the defaults, and
    `versionName` is `0.1.0`.
 
@@ -191,4 +226,4 @@ In the order the design expects them:
 - Every screen that has a bottom action area keeps "إرشاد فقط — أنت من تتحكم" in the
   container directly above it.
 - A new screen gets a route in `navigation/Routes.kt`, a Paparazzi render in
-  `ScreenShotsTest.kt`, and its PNG committed.
+  `ScreenShotsTest.kt` with its PNG committed, and a place in `NavigationTest.kt`.

@@ -17,6 +17,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val MARKERS = "markers"
     const val PERMISSIONS = "permissions"
+    const val VOICE = "voice"
 
     /** The main path, in the order the screens were designed. */
     val flow = listOf(
@@ -31,7 +32,7 @@ object Routes {
     )
 
     /** The two screens that hang off settings rather than the main path. */
-    val attached = listOf(MARKERS, READ_STATE)
+    val attached = listOf(MARKERS, READ_STATE, VOICE)
 
     /** Every route the app can show. */
     val all = flow + attached

@@ -12,6 +12,7 @@ import ai.levelup.app.ui.screens.permissions.PermissionsScreen
 import ai.levelup.app.ui.screens.readstate.ReadStateScreen
 import ai.levelup.app.ui.screens.sessionlog.SessionLogScreen
 import ai.levelup.app.ui.screens.settings.SettingsScreen
+import ai.levelup.app.ui.screens.voice.VoiceModeScreen
 import ai.levelup.app.ui.theme.LevelUpTheme
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
@@ -98,6 +99,13 @@ class ScreenShotsTest {
     fun screen09Markers() {
         paparazzi.snapshot("09-markers") {
             LevelUpTheme { MarkersScreen(onClose = {}) }
+        }
+    }
+
+    @Test
+    fun screen11VoiceMode() {
+        paparazzi.snapshot("11-voice-mode") {
+            LevelUpTheme { VoiceModeScreen(onClose = {}) }
         }
     }
 

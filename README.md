@@ -86,6 +86,32 @@ Toolchain is pinned: AGP 8.6.1, Gradle 8.7, Kotlin 2.0.21, compileSdk 35, minSdk
 AGP 8.6.1 rather than 8.7.x because Paparazzi 1.3.5, which does the rendering
 without a device, is pinned to that line. Android Studio will pick the rest up.
 
+## The Gemini key
+
+The app reads its Live API credential from one place: `data/LiveCredential.kt`. He
+pastes the key once on the settings screen and it is stored in
+EncryptedSharedPreferences, backed by the Android keystore. The key is never compiled
+in, never in this repo, and never logged.
+
+One wiring step is still open: the settings screen takes a `LiveCredentialStore` and
+defaults to the in-memory one, so a key typed there is not yet kept across a restart
+until `LiveCredential` is passed in from `LevelUpApp`. `SETUP.md` spells that out.
+
+This is not a production setup. A key held on a device is a key held on a device, and
+this build exists to get a working session tonight. The production route is Firebase AI
+Logic with App Check, or server-minted ephemeral tokens; either one replaces that class
+and nothing else.
+
+## The model
+
+One constant, `LiveCredential.MODEL`, currently `gemini-3.5-flash-lite`. The Lite models
+carry the free tier that a chat app can actually live on: 500 requests a day at 15 a
+minute. The Flash models on the free tier are 5 a minute and 20 a day, which one
+conversation eats.
+
+The daily cap belongs to the Google Cloud project, not to the key, so a second key from
+the same project shares the same 500. It resets at midnight Pacific.
+
 ## Next
 
 1. MediaProjection capture feeding the game frame.

@@ -12,6 +12,7 @@ import ai.levelup.app.ui.screens.permissions.PermissionsScreen
 import ai.levelup.app.ui.screens.readstate.ReadStateScreen
 import ai.levelup.app.ui.screens.sessionlog.SessionLogScreen
 import ai.levelup.app.ui.screens.settings.SettingsScreen
+import ai.levelup.app.ui.screens.voice.VoiceModeScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
@@ -35,7 +36,8 @@ fun levelUpModes(): List<ModeItem> = listOf(
     ModeItem(Routes.READ_STATE, stringResource(R.string.read_state_title), R.drawable.ic_screen),
     ModeItem(Routes.SESSION_LOG, stringResource(R.string.log_title), R.drawable.ic_screen),
     ModeItem(Routes.MARKERS, stringResource(R.string.markers_title), R.drawable.ic_marker),
-    ModeItem(Routes.SETTINGS, stringResource(R.string.settings_title), R.drawable.ic_tune)
+    ModeItem(Routes.SETTINGS, stringResource(R.string.settings_title), R.drawable.ic_tune),
+    ModeItem(Routes.VOICE, stringResource(R.string.voice_title), R.drawable.ic_mic)
 )
 
 /**
@@ -105,6 +107,9 @@ fun LevelUpApp() {
         }
         composable(Routes.MARKERS) {
             MarkersScreen(onClose = navController::back)
+        }
+        composable(Routes.VOICE) {
+            VoiceModeScreen(onClose = { navController.toChat() })
         }
         composable(Routes.READ_STATE) {
             ReadStateScreen(onClose = navController::back)

@@ -12,9 +12,17 @@ import org.junit.Test
 class NavigationTest {
 
     @Test
-    fun thereAreTenScreensAndTenDistinctRoutes() {
-        assertEquals(10, Routes.all.size)
-        assertEquals(10, Routes.all.toSet().size)
+    fun everyScreenHasADistinctRoute() {
+        // Eight on the main path, three that hang off it: markers, read state, voice.
+        assertEquals(8, Routes.flow.size)
+        assertEquals(3, Routes.attached.size)
+        assertEquals(11, Routes.all.size)
+        assertEquals(11, Routes.all.toSet().size)
+    }
+
+    @Test
+    fun theVoiceSheetHangsOffTheComposer() {
+        assertTrue(Routes.VOICE in Routes.attached)
     }
 
     @Test
