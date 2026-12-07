@@ -32,14 +32,13 @@ More information on screen at once; the game is a bounded window, not the backgr
 | `voice.png` | LevelUp AI — Voice Mode (Dock System) |
 
 ### `c-single-target/` — one object on screen: the target, the compass, or the voice state
-Nothing to read except the one thing that matters right now. Voice capture for this direction is
-still generating in Stitch and is not in this folder yet.
+Nothing to read except the one thing that matters right now.
 
 | file | Stitch screen |
 | --- | --- |
 | `chat.png` | LevelUp AI — Main Screen (Voice-First) |
 | `radar.png` | LevelUp AI — Radar Live Guidance (Compass Target) |
-| `voice.png` | _pending — voice-compass not rendered yet_ |
+| `voice.png` | LevelUp AI — Voice Mode (Compass Target) |
 
 ## Defects visible in these captures
 
@@ -53,6 +52,8 @@ These are in the generated screens themselves, not in the export:
 - `a-coach-strip/voice.png` and `b-dock/voice.png`: the strip/dock controls sit on the very bottom
   edge, so a device gesture bar would overlap them.
 - `a-coach-strip/chat.png`: the previous turn's suggestion text is rendered at very low contrast.
+- `c-single-target/voice.png`: a large empty band (about 200 px) opens between the instruction and
+  the compass, and the placeholder game label sits near the top instead of centred in the game area.
 
 ## Not in this folder
 
