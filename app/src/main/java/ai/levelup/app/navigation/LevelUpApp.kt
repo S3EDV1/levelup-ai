@@ -1,6 +1,7 @@
 package ai.levelup.app.navigation
 
 import ai.levelup.app.R
+import ai.levelup.app.data.EncryptedLiveCredentialStore
 import ai.levelup.app.ui.components.ModeItem
 import ai.levelup.app.ui.screens.chat.ChatScreen
 import ai.levelup.app.ui.screens.markers.MarkersScreen
@@ -14,6 +15,8 @@ import ai.levelup.app.ui.screens.sessionlog.SessionLogScreen
 import ai.levelup.app.ui.screens.settings.SettingsScreen
 import ai.levelup.app.ui.screens.voice.VoiceModeScreen
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -53,6 +56,9 @@ fun levelUpModes(): List<ModeItem> = listOf(
 fun LevelUpApp() {
     val navController = rememberNavController()
     val modes = levelUpModes()
+    // The one store the app runs on: encrypted on disk, not in memory.
+    val context = LocalContext.current
+    val credential = remember(context) { EncryptedLiveCredentialStore(context) }
 
     NavHost(
         navController = navController,
@@ -103,7 +109,7 @@ fun LevelUpApp() {
             SessionLogScreen(onClose = { navController.toChat() })
         }
         composable(Routes.SETTINGS) {
-            SettingsScreen(onClose = navController::back)
+            SettingsScreen(onClose = navController::back, credential = credential)
         }
         composable(Routes.MARKERS) {
             MarkersScreen(onClose = navController::back)

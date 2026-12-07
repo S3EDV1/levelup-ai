@@ -41,8 +41,9 @@ The UI stage is done and it renders. What exists:
 - eleven screens, in Arabic RTL, drawn over a stand-in game frame
 - one navigation graph: eight screens on the main path, three hanging off it
   (markers, read state, voice)
-- the settings screen's Gemini key row, and the credential layer behind it
-  (`data/LiveCredential.kt`, `data/LiveCredentialStore.kt`)
+- the settings screen's Gemini key row, wired to the encrypted credential store
+  (`data/LiveCredential.kt`, `data/LiveCredentialStore.kt`,
+  `data/EncryptedLiveCredentialStore.kt`), so a saved key survives a restart
 - a design-token layer (colour, type, spacing) and tests that hold it
 - Paparazzi screenshot tests that render every screen to a PNG without a device
 - an end-to-end instrumentation test that walks the installed app from first launch
@@ -127,6 +128,7 @@ app/src/main/java/ai/levelup/app/
   navigation/LevelUpApp.kt     nav host and the mode menu
   data/LiveCredential.kt       the Gemini key and model constant
   data/LiveCredentialStore.kt  the seam the settings screen writes through
+  data/EncryptedLiveCredentialStore.kt  the store the app runs on (encrypted, on disk)
   ui/theme/                    Color.kt, Type.kt, Dimens.kt, Theme.kt
   ui/components/               header and mode chip, buttons, cards, composer,
                                capture backdrop, live status, chips, sheet handle
@@ -138,9 +140,11 @@ app/src/test/java/ai/levelup/app/
   TallScreensTest.kt           renders for the long screens
   NavigationTest.kt            the route table
   ThemeTokensTest.kt           design-token rules
-app/src/test/snapshots/images/ the committed renders
+app/src/test/snapshots/images/ the committed renders: one per screen, plus the tall
+                               settings render, named <package>_<Class>_<method>_<snapshot>.png
 app/src/androidTest/java/ai/levelup/app/
   LevelUpFlowE2ETest.kt        the on-device walk, first launch to settings
+  LiveCredentialPersistenceTest.kt  save, re-read, clear, no plaintext leak
 design/                        the ten design renders, plus design/README.md
 screens/                       the ten screens captured from the running app
 DESIGN.md                      the design system and its rules
@@ -162,12 +166,18 @@ backed by the Android keystore, with AES256_SIV for keys and AES256_GCM for valu
 `clear` removes it. The key is never compiled in, never in this repo, and never
 logged.
 
-The settings screen does not talk to `LiveCredential` directly: it takes a
-`LiveCredentialStore` (default `LiveCredentialStore.InMemory`) so the screen can be
-rendered and tested without the keystore. Wiring the persistent implementation in
-means passing a `LiveCredential`-backed store from `LevelUpApp`/`MainActivity`
-instead of the default. Until that is done, a key typed on the settings screen lives
-in memory only and is gone after a restart.
+The path is settings screen, then store, then `LiveCredential`, then the encrypted
+file. `SettingsScreen` takes a `LiveCredentialStore`; `LevelUpApp` builds one
+`EncryptedLiveCredentialStore` from the application context and passes it in, so the
+app always runs on the encrypted store and a saved key survives a restart.
+`LiveCredentialStore.InMemory` exists only so a screen can be rendered and tested
+without the keystore; the app never uses it.
+
+`LiveCredentialPersistenceTest` (androidTest) covers the promise: save through one
+store, read it back through a fresh store built from the application context, clear
+it, and check the value never appears in a plain preferences file. It compiles, but
+it has not been run: there was no device to run it on. Treat it as unverified until
+`./gradlew :app:connectedDebugAndroidTest` passes.
 
 This is not a production setup. A key held on a device is a key held on a device, and
 this build exists to get a working session. The production route is Firebase AI Logic
@@ -200,9 +210,10 @@ In the order the design expects them:
    bottom sheet) are screens inside the app. They are meant to be a foreground
    service drawing over another app, with the "display over other apps" permission
    and a persistent notification.
-3. **The Gemini Live session.** The credential layer and the model constant are in
-   place; nothing opens a session yet, and the log screen 7 reads is designed copy.
-   The persistent credential store is not wired into settings yet (see above).
+3. **The Gemini Live session.** The credential layer, the encrypted store and the
+   model constant are in place; nothing opens a session yet, and the log screen 7
+   reads is designed copy. The persistence test that covers the store has not been
+   run on a device yet.
 4. **Real permissions.** Screen 10 shows the first-run permission copy; it does not
    request anything. Screen 8 shows the permission rows as on; they are static.
 5. **Persistence.** Chat history, the session log and the settings toggles are

@@ -93,10 +93,6 @@ pastes the key once on the settings screen and it is stored in
 EncryptedSharedPreferences, backed by the Android keystore. The key is never compiled
 in, never in this repo, and never logged.
 
-One wiring step is still open: the settings screen takes a `LiveCredentialStore` and
-defaults to the in-memory one, so a key typed there is not yet kept across a restart
-until `LiveCredential` is passed in from `LevelUpApp`. `SETUP.md` spells that out.
-
 This is not a production setup. A key held on a device is a key held on a device, and
 this build exists to get a working session tonight. The production route is Firebase AI
 Logic with App Check, or server-minted ephemeral tokens; either one replaces that class
