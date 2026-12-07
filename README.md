@@ -1,5 +1,7 @@
 # LevelUp AI - Android app
 
+Setup, build commands and current status: [SETUP.md](SETUP.md).
+
 Kotlin + Jetpack Compose, Arabic first, RTL. The ten designed screens are built.
 
 **It renders.** Every screen in this repo has been rendered and inspected as an
