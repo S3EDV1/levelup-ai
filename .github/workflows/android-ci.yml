@@ -39,7 +39,7 @@ jobs:
           packages: 'platforms;android-35'
 
       - name: Verify Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v4
+        uses: gradle/actions/wrapper-validation@v6
 
       - name: Build app and Android test APK
         run: ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
