@@ -1,0 +1,62 @@
+# Redesign captures — LevelUp AI
+
+Exports of the three redesign directions generated in Stitch project
+`https://stitch.google.com/projects/17984765589295611909`.
+
+- Every PNG is a full-resolution render of the Stitch screen document itself (the same 390x884
+  document Stitch renders on its canvas), captured at 3x: **1170x2652 px**. They are exports, not
+  canvas crops or screenshots of the Stitch editor.
+- One folder per direction, one file per mode: `chat.png`, `radar.png`, `voice.png`.
+- All screens are Arabic RTL, dark theme, flat placeholder game surface (no game art), so the
+  layout is judged on its own structure.
+
+## Directions
+
+### `a-coach-strip/` — guidance lives in a strip at the bottom of the live game view
+One band carries the current instruction and its two actions; everything else stays out of the way.
+Recommended base system.
+
+| file | Stitch screen |
+| --- | --- |
+| `chat.png` | LevelUp AI — Main Chat (Redesign) |
+| `radar.png` | LevelUp AI — Radar Live Guidance (Coach Strip) |
+| `voice.png` | LevelUp AI — Voice Mode (Coach Strip) |
+
+### `b-dock/` — a dock at the bottom holds the live window, the answer and the controls
+More information on screen at once; the game is a bounded window, not the background.
+
+| file | Stitch screen |
+| --- | --- |
+| `chat.png` | LevelUp AI — Main Chat (Stream Dock) |
+| `radar.png` | LevelUp AI — Radar Live Guidance (Dock System) |
+| `voice.png` | LevelUp AI — Voice Mode (Dock System) |
+
+### `c-single-target/` — one object on screen: the target, the compass, or the voice state
+Nothing to read except the one thing that matters right now. Voice capture for this direction is
+still generating in Stitch and is not in this folder yet.
+
+| file | Stitch screen |
+| --- | --- |
+| `chat.png` | LevelUp AI — Main Screen (Voice-First) |
+| `radar.png` | LevelUp AI — Radar Live Guidance (Compass Target) |
+| `voice.png` | _pending — voice-compass not rendered yet_ |
+
+## Defects visible in these captures
+
+These are in the generated screens themselves, not in the export:
+
+- `a-coach-strip/radar.png`: the marker rail on the right is clipped by the frame edge, and its
+  rotated labels (`1 دقيقة`, `2 دقيقة`, `3 دقيقة`) are cut.
+- `b-dock/radar.png`: the two dock cards sit flush on the bottom edge with no safe-area inset; the
+  guidance text wraps to four lines in a narrow card and `المدى` reads as an empty value.
+- `b-dock/voice.png`: the `الالتقاط متوقف` chip is pinned to the top edge with no inset.
+- `a-coach-strip/voice.png` and `b-dock/voice.png`: the strip/dock controls sit on the very bottom
+  edge, so a device gesture bar would overlap them.
+- `a-coach-strip/chat.png`: the previous turn's suggestion text is rendered at very low contrast.
+
+## Not in this folder
+
+- Mode family (floating window, side panel, bottom sheet) and supporting screens
+  (session log, settings, markers) are not redesigned in these directions yet.
+- Nothing here has been registered as the app's design system; the token changes are still a
+  proposal awaiting approval.
